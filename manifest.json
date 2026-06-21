@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "SecureRisk",
+  "version": "1.4",
+  "description": "Real-time phishing detection with ML backend",
+  "permissions": [
+    "activeTab",
+    "webNavigation",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["features.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "model_metadata.json",
+        "login.html",
+        "admin.html"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

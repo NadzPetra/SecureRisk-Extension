@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  securerisk-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - API_KEY=SecureRiskAPIKey2026
+    volumes:
+      - ./data/feedback:/app/data/feedback
+      - ./models:/app/models
+    restart: unless-stopped

@@ -1,0 +1,22 @@
+curl -X POST http://localhost:8000/predict `
+  -H "Content-Type: application/json" `
+  -H "Authorization: Bearer SecureRiskAPIKey" `
+  -d '{
+    "url": "https://suspicious-bank-login.tk/verify",
+    "url_features": {
+      "brand_in_subdomain": 0, "count_and": 0, "count_at": 0,
+      "count_digits": 2, "count_dots": 2, "count_equal": 1,
+      "count_hyphens": 1, "count_question": 1, "count_slashes": 2,
+      "count_underscore": 0, "digit_ratio": 0.1, "domain_entropy": 4.2,
+      "domain_length": 25, "has_file_ext": 0, "has_ip": 0,
+      "has_port": 0, "has_www": 0, "is_https": 1, "path_depth": 1,
+      "path_length": 15, "query_length": 10, "subdomain_count": 1,
+      "suspicious_keyword_count": 2, "suspicious_tld": 1, "url_length": 45
+    },
+    "content_features": {
+      "scripts": 5, "iframes": 0, "forms": 1, "inputs": 3,
+      "password_inputs": 1, "hidden_inputs": 2, "links": 8,
+      "external_links": 5, "imgs": 2, "has_form_action": 1,
+      "meta_refresh": 0, "suspicious_form": 1
+    }
+  }'
